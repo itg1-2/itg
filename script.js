@@ -51,6 +51,39 @@ const articles = [
   // right after this one (still inside the [ ] brackets).
 
 
+     {
+
+      title: "The Knicks Look Far From Championship Form to Start the Season. But Why?",
+      tag: "news",
+      excerpt: "Coming off a dominant championship, the Knicks have opened the season 2-4.",
+      date: "October 18, 2026",
+      author: "Andrew J. Vincenti",
+      content: `
+      <p>The Knicks’ title defense has started off on the wrong foot. After a dominant 16-3 playoff run where the Knicks set records for their net rating and point differential, the Knicks have opened the 2026-27 campaign with a 2-4 record.<p>
+      <p>Beyond the record itself, the Knicks’ actual play on the court has raised cause for concern. The team’s two wins haven’t been particularly convincing, needing double-digit comebacks to edge out a Pistons team without Jalen Duren and a Bulls team that boasts a point differential of -15.8. Their losses have arguably only been more concerning. The Knicks made their name last playoffs with their composure in the clutch, but that clutch factor has disappeared in their three close losses to contenders in Boston and Philadelphia so far. Not to mention the fourth quarter choke to a Magic squad playing without Paolo Banchero.<p>
+      <p>In both their wins and losses, the Knicks have ranged from looking mediocre to flat out bad, rather than the world beaters that they looked like in the postseason. But that raises the question, what happened, and can it be fixed?<p>
+      <p>Shortened Offseason Affecting The Stars:<p>
+      <p>While the Knicks were able to deliver their fans a Larry O’Brien for the first time in over half a century, it came at the cost of losing over a month to rest and prepare for the upcoming season. The team has looked sluggish to start and the lack of time to rest and recoup in the offseason has certainly contributed, and the players have no issue admitting it.<p>
+      <p>“We all feel the fatigue. We've got to fight through it,” forward Josh Hart told the media. “Six games in, we have to find a way to make sure we get our bodies ready to play every day.”<p>
+      <p>The Knicks key rotation players have all looked affected. No starter outside of Karl-Anthony Towns is shooting above 40% from the field so far, and McBride and Shammet have also failed to eclipse that mark. OG Anunoby has struggled to find any consistency on the offensive end, Mikal Bridges has scored under seven points in over half of his games so far, Hart has started the season averaging the fewest points per game since his second season in the league, and only five bench units average fewer points than the Orange and Blue’s.<p>
+      <p>But perhaps the biggest damper to the team has been the struggles of Jalen Brunson.<p>
+      <p>The Disappearance of Captain Clutch:<p>
+      <p>While Brunson’s box score of 25 points and 5 assists may not set off any alarms, he has looked shaken to start the season. He is shooting under 40% from the field, just 32% from beyond the arc, and for someone known as Captain Clutch he has disappeared repeatedly in crunch time.<p>
+      <p>Brunson has only scored over four points in the fourth quarter twice this season, and in four games against Eastern Conference contenders, facing the Sixers twice and the Celtics and Pistons once, Brunson has shot a combined 5/19 from the field.<p>
+      <p>The All-NBA guard has simply not looked himself this season, from poor showings down the stretch to looking bothered by Kentavious Caldwell Pope in the NBA Cup game. But Brunson’s struggles may only be short lived, as the reigning Finals MVP has been recovering from surgery  on his shooting wrist that he underwent over the offseason. The shortened offseason thrusted a still recovering Brunson back into action, but he has now confirmed he feels fully healthy again, giving real hope for his return to form.<p>
+      <p>The Knicks Are Not Playing Their Brand of Ball:<p>
+      <p>The struggles from the individual players has only been exacerbated by the team turning its back on the principles that made them successful in the playoffs. The Knicks’ dominant playoff style was defined by ball movement, aided by KAT taking on a larger playmaking role, uptempo pace, and suffocating defense. That playstyle is practically unrecognizable now.<p>
+      <p>“We have too many guys trying to iso, and the other four guys are sitting there staring at the ball for a whole possession, and we're burping up bad shots,” Head Coach Mike Brown said of the team.<p>
+      <p>The offense has been completely stagnant, as the pace has dropped to second to last in the league as opposed to being first in the postseason, and the assist ratio dropped from being the third highest in the postseason to being below average this season. The result has been a team that isn’t creating good looks, shooting the third worst field goal percentage in the league.<p>
+      <p>While the Knicks offense has been the main culprit of the disappointing start to the year, the defense has dropped from being an elite unit last season to hovering around the middle of the league in defensive rating.<p>
+      <p>Are the Title Hopes Still Alive:<p>
+      <p>Despite the rough start, it's not time to hit the panic button just yet. The Knicks have honestly been just a few shots away from starting the season off 5-1, if not 6-0, and that's with a shortened offseason and their best player coming back from surgery.<p>
+      <p>Karl-Anthony Towns has been dominant all-around, serving as the only consistent offensive option, cleaning up the glass, and even carrying over his strong defensive efforts from the postseason. Meanwhile, Drummond has shown real flashes off the bench, dominating the glass despite inconsistent minutes.<p>
+      <p>The team’s rebounding has been a real bright spot, ranking top five in the league, and once the shots start to fall, the extra possessions will really start to make a difference. Despite the fatigue, the energy from Towns, Hart, and Drummond has been impactful and can hopefully spark some life into the team.<p>
+      <p>But the Knicks still have several issues to address. Brown and the team will have to find a way to turn around a team that has struggled with a stagnant offense, poor shooting across the rotation, and a lack of reliability from its star. If the Knicks have proven anything though, it's that there is no obstacle too big for them to bounce back from.<p>
+      `  
+}, 
+
    {
 
       title: "6 Storylines to Watch for the Knicks 2026-27 Season",
