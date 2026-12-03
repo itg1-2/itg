@@ -88,7 +88,7 @@ const articles = [
       title: "The Knicks Look Far From Championship Form to Start the Season. But Why?",
       tag: "news",
       excerpt: "Coming off a dominant championship, the Knicks have opened the season 2-4.",
-      date: "October 18, 2026",
+      date: "November 1, 2026",
       author: "Andrew J. Vincenti",
       content: `
       <p>The Knicks’ title defense has started off on the wrong foot. After a dominant 16-3 playoff run where the Knicks set records for their net rating and point differential, the Knicks have opened the 2026-27 campaign with a 2-4 record.<p>
