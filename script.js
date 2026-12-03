@@ -51,6 +51,38 @@ const articles = [
   // right after this one (still inside the [ ] brackets).
 
 
+       {
+
+      title: "Captain Clutch has gone missing as Knicks’ rollercoaster season is back on the downhill",
+      tag: "news",
+      excerpt: "New York’s latest loss to the worst team in the conference extends its losing streak to four, as star guard Jalen Brunson has struggled in crunch time.",
+      date: "December 3, 2026",
+      author: "Andrew J. Vincenti",
+      content: `
+      <p>These days it is hard to know what to expect from the Orange and Blue. The Knicks opened the season dropping their first three games before rallying to win six of the next seven. The team then faced another two-game setback before rifling off a six-game winning streak and rising to the third seed in the conference.<p>
+      <p>But as of late, the Knicks are back in the trenches. A four-game losing streak, all to Eastern Conference opponents, now has the Knicks sitting at the sixth seed and on the verge of falling into play-in territory. New York’s latest losses have been particularly suspect, collapsing in the fourth quarter to blow a 17-point lead against Chicago before losing by double digits to the last-seeded Milwaukee Bucks.<p>
+      <p>The Knicks’ season has been marked by unpredictability. Questions surrounding who will see the floor on a night-to-night basis and what type of production the team will get from its lead star have fueled the Knicks’ up-and-down start to their championship defense.<p>
+      <p>The Disappearance of Captain Clutch:<p>
+      <p>Last season, if there was anything the Knicks could rely on, it was that Jalen Brunson was going to show up when it mattered. Brunson took home Clutch Player of the Year, averaged the most points per game in the postseason, and when it mattered most, scored 45 of the team’s 94 points in the closeout Game 5 to hoist the Larry O’Brien.<p>
+      <p>But this season, Captain Clutch hasn’t shown the same reliability, especially in the clutch.<p>
+      <p>While Brunson’s season averages of 26 points, 6 assists, and 3 rebounds per game are essentially identical to his numbers last season, when he was named to his third All-NBA Second Team, his efficiency this season has taken a steep dip. The New York star is averaging the second-most field goal attempts per game in his career this season, yet his field goal percentage sits below 43 percent, solidly below the league average of 46 percent this season.<p>
+      <p>Brunson has had solid stretches throughout the season, including winning Eastern Conference Player of the Week back in the first week of November, but as of late, the New York star has struggled to find his rhythm. In the Knicks’ recent four-game slide, Brunson has shot a combined 5-for-22 from beyond the arc across the four contests, averaged a -8.5 Box Plus-Minus, and recorded just 13 points on 18 shots in the team’s most recent loss to Milwaukee.<p>
+      <p>But the most notable drop-off for Brunson has been his performance in the clutch. A stretch of the game in which Brunson has made a name for himself has seemed to be the superstar’s kryptonite this season. During the 2026 playoff run, Brunson was unstoppable in the fourth quarter, averaging nearly 10 points per game, while shooting over 50 percent from both the field and from beyond the arc. But to start the 2027 season, Captain Clutch’s numbers in the fourth have completely dropped off, down to just 4.4 points per game while shooting under 35 percent from the field and under 30 percent from three.<p>
+      <p>Brunson’s lack of production when it matters most is reflected in the win column, as in clutch games, which are classified as games in which the score comes within a five-point margin in the final five minutes, the Knicks have posted a subpar 5-8 record.<p>
+      <p>If the Knicks’ lead star can’t find a way to step up when it matters the most, the team will have slim odds of being the first back-to-back champions this decade.<p>
+      <p>The Injury Bug and Changing Rotations:<p>
+      <p>While not entirely to blame, the Knicks have been undermined by the injury bug to start the year. Key rotation pieces like Miles McBride, Andre Drummond, OG Anunoby, Josh Hart, Jose Alvarado, and Jordan Clarkson have all missed at least three games due to injury with the last three all missing at least five.<p>
+      <p>Between injuries and coaching decisions, the Knicks’ lineups have been changing all season. Through the first 22 games, the Knicks have featured five different starting lineups, yet only two of their five-man lineups have logged over 100 possessions so far this season. So far this season, 17 different players have logged minutes, while 13 have appeared in at least 10 games. New York’s lineups have essentially been a revolving door this season.<p>
+      <p>Perhaps the biggest issue, however, is how poorly the main starting five of Brunson, Bridges, Hart, Anunoby, and Towns have been. In the 12 games they have started together, the team has gone just 6-6 with a net rating of -9.9, a mark that will not cut it if the team has aspirations of hoisting the Larry O’Brien again.<p>
+      <p>A Potential Silver Lining:<p>
+      <p>While the Knicks are going through a rough patch right now, hope is certainly not lost. The team has been able to find its stride throughout the season, having two streaks of putting together at least four consecutive wins, which helped them to hold the third seed just over a week ago.<p>
+      <p>The recent four-game slide has largely been a product of injury. Anunoby was absent in the team’s narrow loss to Miami and has been slow to recover in the games since, Towns was out for the most recent game against the Bucks, and Hart missed two games during the stretch as well.<p>
+      <p>Beyond health, Mikal Bridges has finally looked back in form after a rough start to the season, scoring over 15 points in four of the last five games. While Brunson has had a tumultuous start to the season, his box score stats have held strong, and he is bouncing back after coming into the season still recovering from surgery on his shooting wrist in the summer.<p>
+      <p>Meanwhile, Towns and Landry Shamet have been having some of the best seasons of their careers so far. Towns has arguably been the team’s best player, averaging 21.5 points per game, while leading the NBA in rebounds with a monstrous 13.3 per game and even tacking on over four assists per contest as well. While Towns has proved to be an all-around force, Shamet has thrived in his 3-and-D role, as he has scorched the nets to start the season, shooting nearly 50 percent from the field and over 45 percent from beyond the arc.<p>
+      <p>If Towns can continue to produce at an All-NBA rate while Brunson returns to form and the team is back in full health, the Knicks remain a legitimate championship threat, which they’ve shown in flashes so far this season. The Orange and Blue have winnable games against the Wizards and Hornets coming up before they take on true threats in a rematch against Miami and a showdown against the Rockets. Whether the Knicks can rise to the challenge will be a true test of whether they still have the championship pedigree they proved back in June.<p>
+      `  
+}, 
+
      {
 
       title: "The Knicks Look Far From Championship Form to Start the Season. But Why?",
