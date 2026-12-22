@@ -556,6 +556,78 @@ const articles = [
 
 let currentArticle = null;
 
+// Stores active charts so they can be cleaned up when navigating.
+let articleChartInstances = [];
+let articleRenderVersion = 0;
+let chartJsPromise = null;
+
+// Load Chart.js once, only when an article needs a chart.
+function loadChartJs() {
+  if (window.Chart) return Promise.resolve();
+
+  if (!chartJsPromise) {
+    chartJsPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/chart.js";
+      script.onload = resolve;
+      script.onerror = () => {
+        chartJsPromise = null;
+        reject(new Error("Could not load Chart.js"));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  return chartJsPromise;
+}
+
+// Draw charts belonging to the currently opened article.
+async function renderArticleCharts(version) {
+  const chartConfigs = currentArticle?.charts || [];
+
+  if (!chartConfigs.length) return;
+
+  try {
+    await loadChartJs();
+
+    // Prevent an older article from rendering charts after navigation.
+    if (version !== articleRenderVersion) return;
+
+    chartConfigs.forEach(config => {
+      const canvas = document.getElementById("itg-chart-" + config.id);
+      if (!canvas) return;
+
+      const chart = new Chart(canvas, {
+        type: config.type || "bar",
+        data: config.data,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: "bottom",
+              labels: {
+                usePointStyle: true,
+                padding: 18
+              }
+            },
+            tooltip: {
+              enabled: true
+            },
+            ...config.options?.plugins
+          },
+          ...config.options
+        }
+      });
+
+      articleChartInstances.push(chart);
+    });
+  } catch (error) {
+    console.error("Chart rendering error:", error);
+  }
+}
+
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
@@ -584,8 +656,17 @@ function openArticle(index, updateUrl = true) {
     currentArticle.title;
   document.getElementById("article-meta").textContent =
     currentArticle.date + " · " + currentArticle.author;
-  document.getElementById("article-body").innerHTML =
-    currentArticle.content || "<p>" + currentArticle.excerpt + "</p>";
+// Clean up charts from the previously opened article.
+articleChartInstances.forEach(chart => chart.destroy());
+articleChartInstances = [];
+
+// Insert the new article content.
+document.getElementById("article-body").innerHTML =
+  currentArticle.content || "<p>" + currentArticle.excerpt + "</p>";
+
+// Render any charts included in this article.
+const renderVersion = ++articleRenderVersion;
+renderArticleCharts(renderVersion);
 
   document.querySelectorAll(".page").forEach(p =>
     p.classList.remove("active")
