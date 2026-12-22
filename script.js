@@ -265,6 +265,7 @@ const articles = [
       tag: "news",
       excerpt: "In the Knicks’ 2026 championship run, Towns proved he was worth more than the box score. James Dolan, desperate to avoid the second apron, won’t pay him like it.",
       date: "October 12, 2026",
+     image: "images/KAT_Contract.jpg",
       author: "Andrew J. Vincenti",
       content: `
       <p>While the smell of champagne still lingers in the New York Knicks locker room, the defending NBA champions are already being faced with a tough decision before the 2026-27 season has even begun.<p>
