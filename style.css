@@ -631,3 +631,15 @@ footer {
   margin: 0 auto;
   line-height: 1.8;
 }
+
+/* ── ARTICLE SECTION HEADINGS ── */
+#article-body .article-section-heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--navy-dark);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.3px;
+}
