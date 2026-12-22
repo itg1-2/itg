@@ -58,6 +58,89 @@ const articles = [
       excerpt: "New York’s latest loss to the worst team in the conference extends its losing streak to four, as star guard Jalen Brunson has struggled in crunch time.",
       date: "December 3, 2026",
       author: "Andrew J. Vincenti",
+      charts: [
+        {
+          id: "brunson-q4-drop",
+          type: "bar",
+
+          data: {
+            labels: ["2026 Playoffs", "2026-27 Regular Season"],
+            datasets: [{
+              label: "Fourth-quarter points per game",
+              data: [10, 4.4],
+              backgroundColor: ["#F58426", "#006BB6"],
+              borderRadius: 7,
+              borderSkipped: false,
+              barThickness: 34
+            }]
+          },
+
+          plugins: [{
+            id: "itg-bar-value-labels",
+            afterDatasetsDraw(chart) {
+              const { ctx } = chart;
+
+              chart.data.datasets.forEach((dataset, datasetIndex) => {
+                const meta = chart.getDatasetMeta(datasetIndex);
+
+                meta.data.forEach((bar, index) => {
+                  const value = dataset.data[index];
+
+                  ctx.save();
+                  ctx.fillStyle = "#FFFFFF";
+                  ctx.font = "bold 13px Arial";
+                  ctx.textAlign = "left";
+                  ctx.textBaseline = "middle";
+                  ctx.fillText(Number(value).toFixed(1), bar.x + 10, bar.y);
+                  ctx.restore();
+                });
+              });
+            }
+          }],
+
+          options: {
+            indexAxis: "y",
+            layout: {
+              padding: { right: 35 }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return " " + Number(context.raw).toFixed(1) + " points per game";
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 12,
+                grid: {
+                  color: "rgba(255,255,255,0.09)"
+                },
+                ticks: {
+                  color: "#AAB4BE",
+                  stepSize: 2
+                },
+                title: {
+                  display: true,
+                  text: "Fourth-quarter points per game",
+                  color: "#AAB4BE"
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: {
+                  color: "#F3F4F6",
+                  font: { size: 12, weight: "600" }
+                }
+              }
+            }
+          }
+        }
+      ],
       content: `
       <p>These days it is hard to know what to expect from the Orange and Blue. The Knicks opened the season dropping their first three games before rallying to win six of the next seven. The team then faced another two-game setback before rifling off a six-game winning streak and rising to the third seed in the conference.<p>
       <p>But as of late, the Knicks are back in the trenches. A four-game losing streak, all to Eastern Conference opponents, now has the Knicks sitting at the sixth seed and on the verge of falling into play-in territory. New York’s latest losses have been particularly suspect, collapsing in the fourth quarter to blow a 17-point lead against Chicago before losing by double digits to the last-seeded Milwaukee Bucks.<p>
@@ -68,6 +151,33 @@ const articles = [
       <p>While Brunson’s season averages of 26 points, 6 assists, and 3 rebounds per game are essentially identical to his numbers last season, when he was named to his third All-NBA Second Team, his efficiency this season has taken a steep dip. The New York star is averaging the second-most field goal attempts per game in his career this season, yet his field goal percentage sits below 43 percent, solidly below the league average of 46 percent this season.<p>
       <p>Brunson has had solid stretches throughout the season, including winning Eastern Conference Player of the Week back in the first week of November, but as of late, the New York star has struggled to find his rhythm. In the Knicks’ recent four-game slide, Brunson has shot a combined 5-for-22 from beyond the arc across the four contests, averaged a -8.5 Box Plus-Minus, and recorded just 13 points on 18 shots in the team’s most recent loss to Milwaukee.<p>
       <p>But the most notable drop-off for Brunson has been his performance in the clutch. A stretch of the game in which Brunson has made a name for himself has seemed to be the superstar’s kryptonite this season. During the 2026 playoff run, Brunson was unstoppable in the fourth quarter, averaging nearly 10 points per game, while shooting over 50 percent from both the field and from beyond the arc. But to start the 2027 season, Captain Clutch’s numbers in the fourth have completely dropped off, down to just 4.4 points per game while shooting under 35 percent from the field and under 30 percent from three.<p>
+      <div style="background:#101C2C; padding:24px; border-radius:12px; margin:28px 0; color:#FFFFFF;">
+        <div style="font-size:12px; letter-spacing:1.5px; color:#F58426; font-weight:700; text-transform:uppercase; margin-bottom:8px;">
+          The Fourth-Quarter Drop-Off
+        </div>
+
+        <h3 style="margin:0 0 8px; font-size:22px; color:#FFFFFF;">
+          Where did Captain Clutch go?
+        </h3>
+
+        <p style="font-size:13px; color:#AAB4BE; margin-bottom:20px;">
+          Jalen Brunson's fourth-quarter scoring compared to last postseason.
+        </p>
+
+        <div style="height:230px; position:relative;">
+          <canvas id="itg-chart-brunson-q4-drop"></canvas>
+        </div>
+
+        <div style="border-top:1px solid rgba(255,255,255,0.15); margin-top:18px; padding-top:16px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <div style="font-size:11px; color:#AAB4BE; text-transform:uppercase;">Scoring decline</div>
+            <div style="font-size:27px; font-weight:700; color:#F58426;">≈56%</div>
+          </div>
+          <div style="font-size:12px; color:#AAB4BE; text-align:right; max-width:190px;">
+            From nearly 10 to 4.4 fourth-quarter points per game.
+          </div>
+        </div>
+      </div>
       <p>Brunson’s lack of production when it matters most is reflected in the win column, as in clutch games, which are classified as games in which the score comes within a five-point margin in the final five minutes, the Knicks have posted a subpar 5-8 record.<p>
       <p>If the Knicks’ lead star can’t find a way to step up when it matters the most, the team will have slim odds of being the first back-to-back champions this decade.<p>
       <p>The Injury Bug and Changing Rotations:<p>
@@ -597,10 +707,12 @@ async function renderArticleCharts(version) {
       const canvas = document.getElementById("itg-chart-" + config.id);
       if (!canvas) return;
 
-      const chart = new Chart(canvas, {
-        type: config.type || "bar",
-        data: config.data,
-        options: {
+    
+  const chart = new Chart(canvas, {
+  type: config.type || "bar",
+  data: config.data,
+  plugins: config.plugins || [],
+  options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
