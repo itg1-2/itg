@@ -836,21 +836,6 @@ function renderArticles(list, containerId) {
 
     </div>`).join('') + '</div>';
 }
-  el.innerHTML = '<div class="articles-grid">' + list.map((a, i) => `
-    <div class="article-card" onclick="openArticle(${articles.indexOf(a)})">
-      <div class="article-img">Inside the Garden</div>
-      <div class="article-body">
-        <span class="article-tag">${a.tag}</span>
-        <h3>${a.title}</h3>
-        <p>${a.excerpt}</p>
-        <div class="article-meta">
-          <span>${a.date}</span>
-          <span>·</span>
-          <span>${a.author}</span>
-        </div>
-      </div>
-    </div>`).join('') + '</div>';
-}
 
 // Initial render
 renderArticles(articles, 'home-articles');
