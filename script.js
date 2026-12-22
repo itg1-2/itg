@@ -776,6 +776,13 @@ articleChartInstances = [];
 document.getElementById("article-body").innerHTML =
   currentArticle.content || "<p>" + currentArticle.excerpt + "</p>";
 
+  // Automatically style paragraphs that end in a colon as section headings.
+document.querySelectorAll("#article-body p").forEach(paragraph => {
+  if (paragraph.textContent.trim().endsWith(":")) {
+    paragraph.classList.add("article-section-heading");
+  }
+});
+
 // Render any charts included in this article.
 const renderVersion = ++articleRenderVersion;
 renderArticleCharts(renderVersion);
