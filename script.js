@@ -806,10 +806,36 @@ renderArticleCharts(renderVersion);
 
 function renderArticles(list, containerId) {
   const el = document.getElementById(containerId);
+
   if (!list.length) {
     el.innerHTML = '<div class="empty-state">No stories yet. Check back soon.</div>';
     return;
   }
+
+  el.innerHTML = '<div class="articles-grid">' + list.map((a, i) => `
+    <div class="article-card" onclick="openArticle(${articles.indexOf(a)})">
+
+      <div class="article-img">
+        ${
+          a.image
+            ? `<img src="${a.image}" alt="${a.title}" loading="lazy">`
+            : 'Inside the Garden'
+        }
+      </div>
+
+      <div class="article-body">
+        <span class="article-tag">${a.tag}</span>
+        <h3>${a.title}</h3>
+        <p>${a.excerpt}</p>
+        <div class="article-meta">
+          <span>${a.date}</span>
+          <span>·</span>
+          <span>${a.author}</span>
+        </div>
+      </div>
+
+    </div>`).join('') + '</div>';
+}
   el.innerHTML = '<div class="articles-grid">' + list.map((a, i) => `
     <div class="article-card" onclick="openArticle(${articles.indexOf(a)})">
       <div class="article-img">Inside the Garden</div>
