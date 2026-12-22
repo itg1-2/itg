@@ -58,6 +58,7 @@ const articles = [
       excerpt: "New York’s latest loss to the worst team in the conference extends its losing streak to four, as star guard Jalen Brunson has struggled in crunch time.",
       date: "December 3, 2026",
       author: "Andrew J. Vincenti",
+      image: "images/captain_clutch_image.jpg",
       charts: [
         {
           id: "brunson-q4-drop",
