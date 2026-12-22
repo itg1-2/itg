@@ -1,4 +1,5 @@
 /* ── RESET & ROOT ── */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -642,4 +643,24 @@ footer {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
   letter-spacing: 0.3px;
+}
+
+/* ── ARTICLE BODY TYPOGRAPHY ── */
+.article-page-content #article-body p {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 10pt;
+  color: #111111;
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+
+/* Preserve section heading styling */
+#article-body .article-section-heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--navy-dark);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
 }
