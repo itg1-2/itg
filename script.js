@@ -520,6 +520,7 @@ const articles = [
       excerpt: "The Knicks 2026 Draft wasn’t just a disaster - it was the pinnacle of greed and mismanagement.",
       date: "June 27, 2026",
       author: "Andrew J. Vincenti",
+      image: "images/Dolan_Offeseason.png",
       content: `
       <p>The biggest threat to the Knicks next season isn’t the Thunder or the Spurs, but instead the team’s own owner - James Dolan.</p>
       <p>Perhaps the only downside of the Knicks winning the NBA Championship is that Dolan can now claim to have brought the Big Apple its first championship in 53 years. The greedy, cheap billionaire-owner who missed the 2017 Draft because his band had a performance, a draft where we took Frank Ntilikina over Donovan Mitchell, now lays claim to an NBA championship.</p>
