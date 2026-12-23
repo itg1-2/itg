@@ -654,6 +654,7 @@ const articles = [
       excerpt: "Can the red-hot Knicks avenge the disappointment of last season?",
       date: "May 18, 2026",
       author: "Andrew J. Vincenti",
+      image: "images/ECF_Preview.png",
       content: `
         <p>Following Cleveland’s 125-94 dismantling of the Detroit Pistons last night, the stage is set for a rematch of the 2023 first round series between Knicks and the Cavaliers, only this time they are fighting for a spot in the NBA Finals.</p>
         <p>Prediction markets currently give the Knicks upward of a 70% chance to win the series and honestly it's not hard to see why.</p>
