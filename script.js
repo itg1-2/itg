@@ -431,7 +431,7 @@ const articles = [
       excerpt: "The Knicks just proved how far roster construction and chemistry can take a team, but can the Sixers' uber-talented squad buck the trend?",
       date: "July 29, 2026",
       author: "Andrew J. Vincenti",
-      image: "images/LeBron_James,_25_November_2023_01.jpg",
+      image: "images/LeBron_James_and_Joel_Embiid,_Olympic_Games_2024.jpg",
       content: `
       <p>LeBron’s move to the Philadelphia 76ers is historic. Beyond just one of the greatest players in the league’s history changing teams, we may be witnessing the formation of the most talented starting five in NBA history.</p>
       <p>The Greatest Starting Five We Have Seen:</p>
