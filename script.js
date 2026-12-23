@@ -541,6 +541,7 @@ const articles = [
       excerpt: "Jalen Brunson clinched the Knicks’ first Larry O’Brien since 1973 with a historic 45 points to close out the series.",
       date: "June 17, 2026",
       author: "Andrew J. Vincenti",
+      image: "images/Spreading_News.png",
       content: `
       <p>“Go ahead and cry! After 53 years, the Knicks are finally NBA champions once again!” Not long ago, if somebody had told you that these words from historic announcer Mike Breen would be the final call of the season you would have thought they were just dreaming.</p>
       <p>A Historic Turnaround:</p>
