@@ -490,6 +490,7 @@ const articles = [
       excerpt: "With the acquisition of Jaylen Brown, the Sixers may have the most talent on paper. But is it enough to beat the Orange and Blue?",
       date: "July 10, 2026",
       author: "Andrew J. Vincenti",
+      image: "images/tyrese-maxey-76ers-archivo-2026-09973edc.jpg",
       content: `
       <p>The Philadelphia 76ers have elevated into true contention status with the recent trade for Jaylen Brown. Gaining an MVP candidate in Brown could be a massive piece for a team looking to get over the hump, but is Philly’s newest addition doing more harm than good?</p>
       <p>On the surface, it looks like Philly got away with highway robbery. They are picking up a legitimate offensive weapon in Brown for the mere price of a 36-year old Paul George, two firsts, and two seconds. The former Celtic is coming off a season where he led an undermanned Boston squad to the second seed in the absence of Jayson Tatum. With career highs of 28.7 points, 5.1 assists, and 6.9 rebounds a game, Brown placed sixth in MVP voting.</p>
