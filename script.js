@@ -290,6 +290,7 @@ const articles = [
       tag: "news",
       excerpt: "While the Clippers faced suspensions and lost draft picks, the player in the middle of it all got away with a slap on the wrist.",
       date: "September 18, 2026",
+      image: "images/1_kawhi_leonard_2019_(cropped).jpg",
       author: "Andrew J. Vincenti",
       content: `
       <p>With the recent conclusion of the NBA’s Investigation into the Los Angeles Clippers and Kawhi Leonard circumventing the salary cap through no-show endorsement deals, the NBA needed to make a statement. Both the Clippers and Leonard had blatantly violated the league’s rules and anything less than laying the hammer down would simply set the precedent that other teams can do the same.<p>
