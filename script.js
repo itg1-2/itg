@@ -384,6 +384,7 @@ const articles = [
       excerpt: "Where do the defending champions rank amongst a deep Eastern Conference?",
       date: "August 5, 2026",
       author: "Andrew J. Vincenti",
+      image: "images/Playoff_Preview",
       content: `
       <p>The Eastern Conference next season may be the strongest it has been since the 1990s. With legitimate threats like the 76ers and Knicks patrolling the top and dark horse teams like the Hawks and Pacers keeping teams on their toes, the Eastern Conference may be shedding its label as the weaker half.</p>
       <p>With the conference looking to be a complete blood bath, here are my way too early predictions for the playoff and play-in seeding at the end of the regular season.</p>
