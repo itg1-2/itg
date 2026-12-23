@@ -464,6 +464,7 @@ const articles = [
       excerpt: "Brunson just ended the Knicks half-century-long Championship drought, but has never made an All-NBA first team. Where does the champion truly rank?",
       date: "July 22, 2026",
       author: "Andrew J. Vincenti",
+      image: "images/Brunson_rank.png",
       content: `
       <p>With over a month having passed since the Knicks Championship and a new season on the horizon, the question looms - where does Brunson rank amongst the league's best players?</p>
       <p>The Brunson Dilemma:</p>      
