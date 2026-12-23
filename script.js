@@ -351,6 +351,7 @@ const articles = [
       tag: "news",
       excerpt: "With the league in an arms race for the 2027 title, looking back at last season’s champions may be the blueprint for hoisting the next Larry O’Brien.",
       date: "August 8, 2026",
+      image: "images/What_Learn.png",
       author: "Andrew J. Vincenti",
       content: `
       <p>The Knicks won the 2026 NBA Championship for the first time in over half a century when just two months ago they were viewed as a dark horse contender and started an NBA arms race. With the NBA crowning a different champion every year for the past eight seasons, the Knicks are just the latest testament that any team can win a title with the right pieces and some good fortune.</p>
