@@ -690,3 +690,20 @@ footer {
   color: #ffffff;
   font-weight: 700;
 }
+
+/* ── ARTICLE CARD TYPOGRAPHY ── */
+
+.article-card p {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #222222;
+  line-height: 1.7;
+}
+
+.article-meta {
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a3a6b;
+}
