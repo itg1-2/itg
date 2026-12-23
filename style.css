@@ -707,3 +707,21 @@ footer {
   font-weight: 600;
   color: #1a3a6b;
 }
+
+/* ── BASKETBALL COURT BACKGROUND ── */
+
+#page-home,
+#page-news {
+  background-color: #edbd80;
+  background-image: url("images/court_background.png");
+  background-size: 100% auto;
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-attachment: scroll;
+}
+
+.article-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(26, 58, 107, 0.15);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
