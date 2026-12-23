@@ -316,7 +316,7 @@ const articles = [
       tag: "news",
       excerpt: "With eight new teams hoisting the Larry O’Brien in the past eight seasons, the NBA is turning its back on what made it successful in the first place.",
       date: "August 29, 2026",
-      image: "images/Parity_Paradox.png",
+      image: "images/Bird_Magic 16-9.png",
       author: "Andrew J. Vincenti",
       content: `
       <p>The day was July 6, 2018. DeMarcus Cousins, a perennial All-Star center, signed with the Golden State Warriors and the fan reaction was unanimous league wide - the season was already over. Back then, a seventh-grade me was contemplating whether it was even worth it to watch the NBA anymore. The league had just seen four straight Warriors-Cavaliers Finals showdowns with the post-2016 Warriors, with the addition of Kevin Durant, simply playing at a level that was so far above any other team in the NBA. The lack of parity was threatening to ruin the NBA, with each season feeling like a foregone conclusion from the start.</p>
