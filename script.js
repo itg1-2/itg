@@ -571,6 +571,7 @@ const articles = [
       excerpt: "Brunson’s 36 and OG’s 33 points helped the Knicks overcome a dismal first half to secure the 107-106 to go up 3-1.",
       date: "June 11, 2026",
       author: "Andrew J. Vincenti",
+      image: "images/OG_Tip.png",
       content: `
       <p>Down 29 against perhaps the best player in basketball any other team would have folded. But the 2026 Knicks team is truly something special.</p>
       <p>The Spurs opened the game by setting the NBA Finals record for the most threes made in a half and the record for the most points scored by an away team in the first half in Finals history. By all means the game was lost for the Orange and Blue. Sports social media network Overtime had already posted their instagram graphic declaring the series was tied 2-2. But for Jalen Brunson and OG Anunoby this was all just noise.</p>
