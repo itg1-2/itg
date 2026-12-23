@@ -631,6 +631,7 @@ const articles = [
       excerpt: "After a historic collapse in game 1, the Cavs ultimately couldn’t survive the concrete jungle.",
       date: "May 28, 2026",
       author: "Andrew J. Vincenti",
+      image: "images/Knicks_Cavs.png",
       content: `
       <p>The New York Knicks are heading to the NBA Finals for the first time since 1999. While the news is exciting enough on its own, the most promising part is how the Knicks have arrived here.</p>
       <p>The Orange and Blue haven’t just been winning games - they have been absolutely dominating their opponents. 11 straight wins, back-to-back sweeps, the best net rating in NBA postseason history by a comfortable margin, and the largest playoff point differential in NBA history doesn’t even tell the full story. The Knicks have proven to be killers these playoffs, whether it has been coming back in historic fashion in Game 1 of the Eastern Conference Finals or winning by an average margin of 40 points in elimination games.</p> 
