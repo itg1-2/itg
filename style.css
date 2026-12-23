@@ -673,3 +673,20 @@ footer {
   margin-bottom: 0.75rem;
   letter-spacing: 0.3px;
 }
+
+/* ── DARK BACKGROUND TYPOGRAPHY ── */
+
+.hero p,
+.about-hero p,
+.mission-section p,
+.footer-brand p,
+.footer-tagline p,
+.footer-nav a {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.nav-links a {
+  color: #ffffff;
+  font-weight: 700;
+}
