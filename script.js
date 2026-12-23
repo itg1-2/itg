@@ -596,6 +596,7 @@ const articles = [
       excerpt: "Down 14 in San Antonio, Brunson shrugged off injuries to take over late in the fourth to stun the Spurs.",
       date: "June 5, 2026",
       author: "Andrew J. Vincenti",
+      image: "images/Brunson_Final_GM1.png",
       content: `
       <p>The oddsmakers called the Spurs heavy favorites. They said that the Knicks couldn’t handle Wemby. But a miraculous 11-0 closing run from the Orange and Blue just completely flipped the script on the NBA Finals.</p>
       <p>Game 1 of the NBA Finals proves that if there's any player you want on your team for a playoff series, it's Jalen Brunson. In a gritty duel where the Knicks shot just 41% from the field and the Spurs shot a dismal 36%, Captain Clutch battled through injuries and put the team on his back, dropping 30 points with 13 coming in the 4th quarter alone.</p> 
