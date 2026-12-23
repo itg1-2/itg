@@ -233,6 +233,7 @@ const articles = [
       tag: "news",
       excerpt: "From an upcoming title defense to filling a front court void, the Knicks are entering the season with plenty to prove.",
       date: "October 18, 2026",
+      image: "images/6_storylines.png",
       author: "Andrew J. Vincenti",
       content: `
       <p>With the 2026-27 season just a day away, here are the six biggest storylines to watch out for throughout the season.<p>
