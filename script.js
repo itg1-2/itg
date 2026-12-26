@@ -52,7 +52,7 @@ const articles = [
 
 
 {
-    title: "A Christmas Miracle: The Karl-Anthony Towns’ Contract Is A Much-Needed Win For The Knicks",
+    title: "A Christmas Miracle: The Karl-Anthony Towns Contract Is A Much-Needed Win For The Knicks",
     tag: "News",
     excerpt: "The star center inked a $220 million deal over the next four years, a $56 million discount from the max contract he was eligible for.",
     date: "December 26, 2026",
