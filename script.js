@@ -73,7 +73,7 @@ const articles = [
                     ["Kessler", "LAL"],
                     ["Sabonis", "SAC"],
                     ["Davis", "WAS"],
-                    ["Antetokounmpo", "MIA"],
+                    ["Giannis", "MIA"],
                     ["Jokić", "DEN"],
                     ["Wemby", "SAS"],
                     ["Towns", "NYK"]
