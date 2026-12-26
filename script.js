@@ -51,6 +51,788 @@ const articles = [
   // right after this one (still inside the [ ] brackets).
 
 
+{
+    title: "A Christmas Miracle: The Karl-Anthony Towns’ Contract Is A Much-Needed Win For The Knicks",
+    tag: "News",
+    excerpt: "The star center inked a $220 million deal over the next four years, a $56 million discount from the max contract he was eligible for.",
+    date: "December 26, 2026",
+    author: "Andrew J. Vincenti",
+    image: "images/KAT All-Star.jpg",
+
+    charts: [
+        {
+            id: "kat-double-doubles",
+            type: "bar",
+
+            data: {
+                labels: [
+                    ["Clingan", "POR"],
+                    ["Zubac", "IND"],
+                    ["Young", "WAS"],
+                    ["Şengün", "HOU"],
+                    ["Kessler", "LAL"],
+                    ["Sabonis", "SAC"],
+                    ["Davis", "WAS"],
+                    ["Antetokounmpo", "MIA"],
+                    ["Jokić", "DEN"],
+                    ["Wemby", "SAS"],
+                    ["Towns", "NYK"]
+                ],
+
+                datasets: [{
+                    data: [13, 13, 14, 15, 18, 18, 18, 20, 21, 25, 29],
+
+                    backgroundColor: [
+                        "#D83A43",
+                        "#FDBB30",
+                        "#002B5C",
+                        "#CE193B",
+                        "#552583",
+                        "#633A91",
+                        "#002B5C",
+                        "#98002E",
+                        "#0E2240",
+                        "#25282A",
+                        "#F58426"
+                    ],
+
+                    borderWidth: 0,
+                    borderRadius: 0,
+                    barPercentage: 0.85,
+                    categoryPercentage: 0.90
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+
+                        ticks: {
+                            autoSkip: false,
+                            maxRotation: 0,
+                            minRotation: 0,
+                            color: "#17365E",
+
+                            font: {
+                                family: "Georgia",
+                                size: 12,
+                                weight: "bold"
+                            }
+                        }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        max: 32,
+
+                        ticks: {
+                            stepSize: 5,
+                            color: "#625E54",
+
+                            font: {
+                                family: "Georgia",
+                                size: 12
+                            }
+                        },
+
+                        grid: {
+                            color: "#DAD4C9"
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ctx.raw + " double-doubles"
+                        }
+                    }
+                }
+            },
+
+            plugins: [{
+                id: "kat-double-double-labels",
+
+                afterDatasetsDraw(chart) {
+                    const ctx = chart.ctx;
+                    const meta = chart.getDatasetMeta(0);
+
+                    const numberColors = [
+                        "#FFFFFF",
+                        "#002D62",
+                        "#FF6378",
+                        "#FFFFFF",
+                        "#FDB927",
+                        "#D6D6D8",
+                        "#FF6378",
+                        "#F9A01B",
+                        "#FEC524",
+                        "#C4CED4",
+                        "#17365E"
+                    ];
+
+                    ctx.save();
+
+                    meta.data.forEach((bar, i) => {
+                        ctx.font = "bold 19px Georgia";
+                        ctx.fillStyle = numberColors[i];
+                        ctx.textAlign = "center";
+                        ctx.textBaseline = "top";
+
+                        ctx.fillText(
+                            chart.data.datasets[0].data[i],
+                            bar.x,
+                            bar.y + 10
+                        );
+                    });
+
+                    ctx.restore();
+                }
+            }]
+        },
+
+        {
+            id: "kat-career-bpm",
+            type: "line",
+
+            data: {
+                labels: [
+                    "15–16",
+                    "16–17",
+                    "17–18",
+                    "18–19",
+                    "19–20",
+                    "20–21",
+                    "21–22",
+                    "22–23",
+                    "23–24",
+                    "24–25",
+                    "25–26",
+                    "26–27"
+                ],
+
+                datasets: [{
+                    data: [
+                        2.1,
+                        4.7,
+                        5.1,
+                        5.9,
+                        7.7,
+                        4.5,
+                        4.9,
+                        2.9,
+                        2.5,
+                        3.6,
+                        3.3,
+                        6.8
+                    ],
+
+                    borderColor: "#17365E",
+                    borderWidth: 3,
+                    tension: 0,
+                    fill: false,
+
+                    pointStyle: [
+                        "circle",
+                        "circle",
+                        "rectRot",
+                        "circle",
+                        "circle",
+                        "circle",
+                        "rectRot",
+                        "circle",
+                        "circle",
+                        "rectRot",
+                        "circle",
+                        "circle"
+                    ],
+
+                    pointRadius: [
+                        5, 5, 9, 5, 5, 5,
+                        9, 5, 5, 9, 5, 6
+                    ],
+
+                    pointBackgroundColor: [
+                        "#17365E",
+                        "#17365E",
+                        "#E5B23B",
+                        "#17365E",
+                        "#17365E",
+                        "#17365E",
+                        "#E5B23B",
+                        "#17365E",
+                        "#17365E",
+                        "#E5B23B",
+                        "#D96620",
+                        "#D96620"
+                    ],
+
+                    pointBorderColor: "#17365E",
+                    pointBorderWidth: 1.5,
+
+                    segment: {
+                        borderColor: ctx =>
+                            ctx.p1DataIndex >= 9
+                                ? "#D96620"
+                                : "#17365E",
+
+                        borderDash: ctx =>
+                            ctx.p1DataIndex === 11
+                                ? [5, 4]
+                                : []
+                    }
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                layout: {
+                    padding: {
+                        top: 18,
+                        right: 12
+                    }
+                },
+
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+
+                        ticks: {
+                            autoSkip: false,
+                            maxRotation: 0,
+                            minRotation: 0,
+                            color: "#17365E",
+
+                            font: {
+                                family: "Georgia",
+                                size: 12
+                            }
+                        }
+                    },
+
+                    y: {
+                        min: 0,
+                        max: 9,
+
+                        ticks: {
+                            stepSize: 2,
+                            color: "#625E54",
+
+                            font: {
+                                family: "Georgia",
+                                size: 12
+                            }
+                        },
+
+                        grid: {
+                            color: "#DAD4C9"
+                        },
+
+                        title: {
+                            display: true,
+                            text: "BOX PLUS/MINUS",
+                            color: "#17365E",
+
+                            font: {
+                                family: "Georgia",
+                                weight: "bold"
+                            }
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const allNBA = [2, 6, 9];
+
+                                return allNBA.includes(ctx.dataIndex)
+                                    ? [
+                                        "BPM: " + ctx.raw,
+                                        "All-NBA Third Team"
+                                    ]
+                                    : "BPM: " + ctx.raw;
+                            }
+                        }
+                    }
+                }
+            },
+
+            plugins: [{
+                id: "kat-bpm-labels",
+
+                afterDatasetsDraw(chart) {
+                    const ctx = chart.ctx;
+                    const meta = chart.getDatasetMeta(0);
+
+                    ctx.save();
+
+                    meta.data.forEach((point, i) => {
+                        ctx.font = "bold 13px Georgia";
+
+                        ctx.fillStyle = i >= 9
+                            ? "#D96620"
+                            : "#17365E";
+
+                        ctx.textAlign = "center";
+                        ctx.textBaseline = "bottom";
+
+                        ctx.fillText(
+                            chart.data.datasets[0].data[i].toFixed(1),
+                            point.x,
+                            point.y - 12
+                        );
+                    });
+
+                    ctx.restore();
+                }
+            }]
+        },
+
+        {
+            id: "kat-salary-bpm",
+            type: "scatter",
+
+            data: {
+                datasets: [{
+                    data: [
+                        ["Brunson", "NYK", 39.137281, 1.0, "#006BB6", 10, -9],
+                        ["SGA", "OKC", 68.325600, 5.8, "#007AC1", 12, -10],
+                        ["Dončić", "LAL", 53.784000, 8.1, "#552583", -12, -12],
+                        ["Cunningham", "DET", 53.817156, 5.5, "#C8102E", -12, 12],
+                        ["Mitchell", "CLE", 68.221328, 2.6, "#860038", 12, -10],
+                        ["George", "BOS", 52.896235, 2.7, "#007A33", -12, -10],
+                        ["Towns", "NYK", 55.000000, 6.8, "#F58426", -26, -13],
+                        ["Brown", "PHI", 57.078728, 0.0, "#006BB6", -10, 13],
+                        ["Booker", "PHX", 66.628589, 1.7, "#E56020", -12, 4],
+                        ["Embiid", "PHI", 62.748000, 0.8, "#006BB6", 12, 9],
+                        ["Davis", "WAS", 58.456566, 4.4, "#C8102E", 12, -6],
+                        ["Tatum", "BOS", 62.786682, 6.7, "#007A33", 12, -7],
+                        ["Giannis", "MIA", 58.456566, 8.7, "#98002E", 12, -10],
+                        ["Jokić", "DEN", 55.224526, 6.9, "#0E2240", 24, -13],
+                        ["Curry", "GSW", 57.928000, 13.3, "#1D428A", 12, -10]
+                    ].map(([name, team, x, y, color, dx, dy]) => ({
+                        name,
+                        team,
+                        x,
+                        y,
+                        color,
+                        dx,
+                        dy
+                    })),
+
+                    pointBackgroundColor: ctx => ctx.raw?.color,
+                    pointBorderColor: "#F7F2E8",
+                    pointBorderWidth: 1,
+
+                    pointRadius: ctx =>
+                        ["Towns", "Jokić"].includes(ctx.raw?.name)
+                            ? 3.7
+                            : 5,
+
+                    pointHoverRadius: 8,
+                    pointHitRadius: 12
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    x: {
+                        min: 35,
+                        max: 75,
+
+                        title: {
+                            display: true,
+                            text: "LATEST CONTRACT AAV ($M)",
+                            color: "#17365E",
+
+                            font: {
+                                family: "Georgia",
+                                size: 13,
+                                weight: "bold"
+                            }
+                        },
+
+                        ticks: {
+                            stepSize: 5,
+                            color: "#625E54",
+
+                            font: {
+                                family: "Georgia"
+                            },
+
+                            callback: value => "$" + value + "M"
+                        },
+
+                        grid: {
+                            color: "#DAD4C9"
+                        }
+                    },
+
+                    y: {
+                        min: -1,
+                        max: 15,
+
+                        title: {
+                            display: true,
+                            text: "2026–27 BOX PLUS/MINUS",
+                            color: "#17365E",
+
+                            font: {
+                                family: "Georgia",
+                                size: 13,
+                                weight: "bold"
+                            }
+                        },
+
+                        ticks: {
+                            stepSize: 2,
+                            color: "#625E54",
+
+                            font: {
+                                family: "Georgia"
+                            }
+                        },
+
+                        grid: {
+                            color: "#DAD4C9"
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            title: items => {
+                                const p = items[0].raw;
+                                return p.name + " (" + p.team + ")";
+                            },
+
+                            label: ctx => [
+                                "AAV: $" + ctx.raw.x.toFixed(1) + "M",
+                                "BPM: " + ctx.raw.y.toFixed(1)
+                            ]
+                        }
+                    }
+                }
+            },
+
+            plugins: [{
+                id: "kat-salary-labels",
+
+                afterDatasetsDraw(chart) {
+                    const ctx = chart.ctx;
+                    const meta = chart.getDatasetMeta(0);
+                    const data = chart.data.datasets[0].data;
+
+                    ctx.save();
+
+                    meta.data.forEach((point, i) => {
+                        const p = data[i];
+                        const kat = p.name === "Towns";
+
+                        if (kat) {
+                            ctx.beginPath();
+
+                            ctx.arc(
+                                point.x,
+                                point.y,
+                                10,
+                                0,
+                                Math.PI * 2
+                            );
+
+                            ctx.strokeStyle = "#F58426";
+                            ctx.lineWidth = 2;
+                            ctx.stroke();
+                        }
+
+                        if (
+                            Math.abs(p.dx) > 16 ||
+                            Math.abs(p.dy) > 14
+                        ) {
+                            ctx.beginPath();
+
+                            ctx.moveTo(point.x, point.y);
+
+                            ctx.lineTo(
+                                point.x + p.dx + (p.dx < 0 ? 4 : -4),
+                                point.y + p.dy
+                            );
+
+                            ctx.strokeStyle = kat
+                                ? "#F58426"
+                                : "#9A958A";
+
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+
+                        ctx.font = kat
+                            ? "bold 15px Georgia"
+                            : "13px Georgia";
+
+                        ctx.fillStyle = kat
+                            ? "#B95312"
+                            : "#17365E";
+
+                        ctx.textAlign = p.dx < 0
+                            ? "right"
+                            : "left";
+
+                        ctx.textBaseline = "middle";
+
+                        ctx.fillText(
+                            kat ? "Towns · 6.8" : p.name,
+                            point.x + p.dx,
+                            point.y + p.dy
+                        );
+                    });
+
+                    ctx.restore();
+                }
+            }]
+        }
+    ],
+
+    content: `
+
+        <p>Knicks fans got an early present on Christmas Eve, as news broke that star center Karl-Anthony Towns finally inked a four-year deal worth $220 million. Contract negotiations stalled earlier, with the two parties struggling to come to terms, only exacerbated by tensions surrounding the team’s lack of a White House visit after their 2026 championship run.</p>
+
+        <p>But as Towns has looked like the Orange and Blue’s most reliable option this season, averaging 21.1 points, a league-high 13.4 rebounds, and four assists per game on a career-best true shooting percentage, the pressure only built for the Knicks’ front office to finalize a deal. But with a new contract that now makes Towns one of the ten highest paid players in the league, the question arises: Is New York’s big man really worth $220 million?</p>
+
+        <h2>The Double-Double Machine:</h2>
+
+        <p>What makes Towns’ game so reliable has been his ability to affect the game in multiple facets. While earlier in his career, the big man was known for his scoring and shooting, in his current role as a secondary creator, Towns has expanded his game to make an impact in other ways.</p>
+
+        <p>This season has been one of Towns’ less productive scoring seasons strictly in terms of points per game, but the New Jersey native has made up for it with his work on the glass. Towns has led the entire NBA in rebounds per game with 13.4, beating out star bigs like Victor Wembanyama, Anthony Davis, and Giannis Antetokounmpo. Towns’ rebounding effort, combined with his consistent scoring, has led him to notch a double-double in all 29 games he has played in so far this season. The mark not only leads the league, it is approaching historic territory.</p>
+
+        <div style="
+            background:#F7F2E8;
+            border-top:5px solid #17365E;
+            padding:20px;
+            margin:30px 0;
+        ">
+
+            <h3 style="
+                font-family:'Barlow Condensed',sans-serif;
+                font-size:30px;
+                font-weight:800;
+                color:#17365E;
+                margin:0 0 8px;
+            ">
+                DOUBLE-DOUBLE LEADERS
+            </h3>
+
+            <p style="
+                font-family:Georgia,serif;
+                font-size:15px;
+                color:#48443D;
+                margin:0 0 20px;
+            ">
+                2026–27 NBA season
+            </p>
+
+            <div style="overflow-x:auto;">
+                <div style="min-width:740px;height:390px;">
+                    <canvas id="itg-chart-kat-double-doubles"></canvas>
+                </div>
+            </div>
+
+            <p style="
+                font-family:Georgia,serif;
+                font-size:12px;
+                color:#625E54;
+                margin:12px 0 0;
+            ">
+                Source: Edgehalla. Statistics through December 25, 2026.
+            </p>
+
+        </div>
+
+        <p>Since the NBA-ABA merger, Towns is now tied with Kareem Abdul-Jabbar for the second-most consecutive double-doubles to start the season, only trailing Bill Walton, who set the record with 34 back in the 1976-77 season. In a season where the Knicks have needed every possession they can get, with only five teams shooting a lower field-goal percentage than them this season, Towns’ effort on the glass has made a real difference in what has been a tough season for the Orange and Blue.</p>
+
+        <h2>Is KAT Having A Career Year:</h2>
+
+        <p>While giving a long-term $220 million contract to a center on the wrong side of the 30 may not seem like the smartest move from the front office, Towns’ play has more than justified his colossal contract. Not only has he proven that his scoring and rebounding rank him amongst the best frontcourt players in the league, Towns has also continued to step up his play even as he ages.</p>
+
+        <div style="
+            background:#F7F2E8;
+            border-top:5px solid #17365E;
+            padding:20px;
+            margin:30px 0;
+        ">
+
+            <h3 style="
+                font-family:'Barlow Condensed',sans-serif;
+                font-size:30px;
+                font-weight:800;
+                color:#17365E;
+                margin:0 0 8px;
+            ">
+                TOWNS’ CAREER BPM
+            </h3>
+
+            <p style="
+                font-family:Georgia,serif;
+                font-size:15px;
+                color:#48443D;
+                margin:0 0 16px;
+            ">
+                Box Plus/Minus by season
+            </p>
+
+            <div style="
+                display:flex;
+                flex-wrap:wrap;
+                gap:18px;
+                font-family:Georgia,serif;
+                font-size:12px;
+                margin-bottom:16px;
+                color:#17365E;
+            ">
+
+                <span>
+                    <span style="color:#17365E;">━━</span>
+                    Minnesota Timberwolves
+                </span>
+
+                <span>
+                    <span style="color:#D96620;">━━</span>
+                    New York Knicks
+                </span>
+
+                <span>
+                    <span style="color:#E5B23B;font-size:17px;">◆</span>
+                    All-NBA Third Team
+                </span>
+
+            </div>
+
+            <div style="overflow-x:auto;">
+                <div style="min-width:680px;height:350px;">
+                    <canvas id="itg-chart-kat-career-bpm"></canvas>
+                </div>
+            </div>
+
+            <p style="
+                font-family:Georgia,serif;
+                font-size:12px;
+                color:#625E54;
+                margin:12px 0 0;
+                line-height:1.5;
+            ">
+                Source: Basketball-Reference. The 2026–27 season reflects
+                a pre-Christmas snapshot through 28 games.
+            </p>
+
+        </div>
+
+        <p>The twelfth-year big man has made three All-NBA teams throughout his career, but this season, his Box Plus/Minus has been higher than it was in any of those years. The only season in which his Box Plus/Minus was higher was his 2019-2020 campaign when injuries kept Towns to just a 35-game sample size in an already shortened 64-game season.</p>
+
+        <p>Though Towns has posted seasons with more impressive scoring output, he is currently posting career highs in field-goal and true shooting percentage, while also averaging the most rebounds per game he has in his career. Not to mention the Knicks’ center is averaging four or more assists per game for just the fourth time in his career and posting a career-best defensive rating that ranks fifth in the entire league, while shooting over 38 percent from behind the arc.</p>
+
+        <p>With his all-around improvement, including becoming an elite presence on the glass and defensive end, Towns is making the effort to fit alongside Jalen Brunson, a clear sign of his commitment to the future of the team and its system. A player of Towns’ caliber that is committed to winning and willing to make the needed adjustments is going to get paid, it was only a matter of who was going to be the team to ink the contract.</p>
+
+        <h2>Room For Improvement:</h2>
+
+        <p>But for as great as Towns has been this season for a struggling Knicks team, there are still some issues holding him back from reaching the top tier of the NBA’s stars.</p>
+
+        <p>Most notably, Towns’ scoring output this season, while nothing to scoff at, has been far from elite. Towns is averaging the fourth-fewest points per game of his career with just 21.1 points per game, a mark that ranks outside the top 20 in the league. While that is partially due to playing alongside a ball-dominant guard in Brunson, Towns has also struggled to take the driver’s seat when the team needs him to.</p>
+
+        <p>As the season continues to spiral, with the Knicks now boasting a losing record as Brunson shoots a career-low from the field, Towns has not stepped up to help carry the scoring load as many would expect. Instead, Towns is averaging the fewest field-goal attempts per game of his career. That issue was put on blast in the Knicks’ 107-100 loss to the Cavaliers, a game in which the team needed somebody to step up in the absence of Brunson, yet Towns attempted just 12 field goals all game.</p>
+
+        <p>Towns’ historic issue of poor decision making on the court has continued to plague him this season. His 2.8 turnovers per game is a high mark for a big man, especially in comparison to his four assists per game, but the biggest issue for the big man has been staying out of foul trouble.</p>
+
+        <p>The New York star has averaged over three personal fouls per game, consistently finding himself in foul trouble, exposing the Knicks’ weak frontcourt depth. The issue was especially prevalent in the team’s Christmas Day matchup against the San Antonio Spurs, where Towns, who was essential to the effort of guarding Victor Wembanyama, fouled out because he repeatedly kept fouling Wembanyama on jump shot attempts.</p>
+
+        <h2>Is Towns Worth The Money:</h2>
+
+        <p>Despite his hesitancy to step up, Towns has more than proved his worth so far this season. Few players, especially big men, possess the ability to affect the game in as many ways as Towns can. When looking at Towns’ production, he is on par with, if not outright outproducing, players with similar or larger contracts than his.</p>
+
+        <div style="
+            background:#F7F2E8;
+            border-top:5px solid #17365E;
+            padding:20px;
+            margin:30px 0;
+        ">
+
+            <h3 style="
+                font-family:'Barlow Condensed',sans-serif;
+                font-size:30px;
+                font-weight:800;
+                color:#17365E;
+                margin:0 0 8px;
+            ">
+                THE PRICE OF PRODUCTION
+            </h3>
+
+            <p style="
+                font-family:Georgia,serif;
+                font-size:15px;
+                color:#48443D;
+                margin:0 0 20px;
+            ">
+                Average annual contract value and Box Plus/Minus
+                among selected NBA stars
+            </p>
+
+            <div style="overflow-x:auto;">
+                <div style="min-width:680px;height:430px;">
+                    <canvas id="itg-chart-kat-salary-bpm"></canvas>
+                </div>
+            </div>
+
+            <p style="
+                font-family:Georgia,serif;
+                font-size:12px;
+                color:#625E54;
+                margin:12px 0 0;
+                line-height:1.5;
+            ">
+                Source: Basketball-Reference and reported NBA contract terms.
+                Contract values represent the average annual value of each
+                player’s most recently agreed contract or extension,
+                including player options. Future cap-dependent salaries are
+                projected. BPM statistics reflect the December 2026
+                pre-Christmas snapshot.
+            </p>
+
+        </div>
+
+        <p>It is not hard to see why the numbers are so favorable to Towns and why the Knicks decided to pay him the big bucks. Towns can dominate down low, stretch the floor, clean the glass better than anybody in the league, and defend the paint at a truly elite level, all while opening up the floor for his teammates and serving as the perfect complement to his co-star. Any team that is looking to make a championship push would benefit from having a player like Towns.</p>
+
+        <p>Fortunately for the floundering Knicks, in a season that has been marked by disappointment thus far, the Towns signing has been a much-needed Christmas surprise.</p>
+
+    `
+},
+  
        {
 
       title: "Captain Clutch has gone missing as Knicks’ rollercoaster season is back on the downhill",
