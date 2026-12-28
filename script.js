@@ -1656,3 +1656,365 @@ function handleArticleHash() {
 
 window.addEventListener("hashchange", handleArticleHash);
 handleArticleHash();
+
+/* Responsive KAT charts */
+
+function createITGResponsiveChart(target, config) {
+    const canvas = target.canvas || target;
+    const id = canvas.id;
+
+    const supportedCharts = [
+        "itg-chart-kat-double-doubles",
+        "itg-chart-kat-career-bpm",
+        "itg-chart-kat-salary-bpm"
+    ];
+
+    if (!supportedCharts.includes(id)) {
+        return new window.Chart(target, config);
+    }
+
+    const frame = canvas.parentElement;
+
+    let compact =
+        (frame.clientWidth || window.innerWidth) < 620;
+
+    let pendingResize = 0;
+
+    function copyOptions(value) {
+        if (Array.isArray(value)) {
+            return value.map(copyOptions);
+        }
+
+        if (value && typeof value === "object") {
+            return Object.fromEntries(
+                Object.entries(value).map(([key, val]) => [
+                    key,
+                    copyOptions(val)
+                ])
+            );
+        }
+
+        return value;
+    }
+
+    const originalOptions = copyOptions(config.options || {});
+
+    frame.classList.toggle("itg-chart-compact", compact);
+
+    function getOptions(isCompact) {
+        const options = copyOptions(originalOptions);
+
+        options.responsive = true;
+        options.maintainAspectRatio = false;
+        options.onResize = handleResize;
+
+        if (!isCompact) {
+            return options;
+        }
+
+        options.interaction = {
+            mode: "nearest",
+            intersect: false
+        };
+
+        /* DOUBLE-DOUBLE LEADERS */
+
+        if (id === "itg-chart-kat-double-doubles") {
+            options.indexAxis = "y";
+
+            options.scales = {
+                x: {
+                    type: "linear",
+                    beginAtZero: true,
+                    max: 32,
+
+                    ticks: {
+                        stepSize: 8,
+                        color: "#625E54",
+                        font: {
+                            family: "Georgia",
+                            size: 11
+                        }
+                    },
+
+                    grid: {
+                        color: "#DAD4C9"
+                    }
+                },
+
+                y: {
+                    type: "category",
+
+                    grid: {
+                        display: false
+                    },
+
+                    ticks: {
+                        autoSkip: false,
+                        color: "#17365E",
+                        font: {
+                            family: "Georgia",
+                            size: 11,
+                            weight: "bold"
+                        }
+                    }
+                }
+            };
+        }
+
+        /* CAREER BPM */
+
+        if (id === "itg-chart-kat-career-bpm") {
+            options.layout = {
+                padding: {
+                    top: 14,
+                    right: 8,
+                    left: 0
+                }
+            };
+
+            options.scales.x.ticks = {
+                autoSkip: true,
+                maxTicksLimit: 6,
+                maxRotation: 0,
+                minRotation: 0,
+                color: "#17365E",
+
+                font: {
+                    family: "Georgia",
+                    size: 10
+                }
+            };
+
+            options.scales.y.title.text = "BPM";
+            options.scales.y.ticks.font.size = 10;
+        }
+
+        /* SALARY VS. BPM */
+
+        if (id === "itg-chart-kat-salary-bpm") {
+            options.scales.x.title.text = "CONTRACT AAV ($M)";
+            options.scales.x.title.font.size = 11;
+
+            options.scales.x.ticks = {
+                ...options.scales.x.ticks,
+                stepSize: 10,
+                maxTicksLimit: 5,
+                font: {
+                    family: "Georgia",
+                    size: 10
+                }
+            };
+
+            options.scales.y.title.text = "BPM";
+            options.scales.y.title.font.size = 11;
+
+            options.scales.y.ticks = {
+                ...options.scales.y.ticks,
+                stepSize: 4,
+                font: {
+                    family: "Georgia",
+                    size: 10
+                }
+            };
+
+            options.plugins.tooltip.callbacks = {
+                title: items => {
+                    const p = items[0].raw;
+
+                    return ["Towns", "Jokić"].includes(p.name)
+                        ? "Towns / Jokić"
+                        : p.name + " (" + p.team + ")";
+                },
+
+                label: ctx => {
+                    const p = ctx.raw;
+
+                    if (["Towns", "Jokić"].includes(p.name)) {
+                        return [
+                            "Towns: $55.0M | 6.8 BPM",
+                            "Jokić: $55.2M | 6.9 BPM"
+                        ];
+                    }
+
+                    return [
+                        "AAV: $" + p.x.toFixed(1) + "M",
+                        "BPM: " + p.y.toFixed(1)
+                    ];
+                }
+            };
+        }
+
+        return options;
+    }
+
+    function handleResize(chart, size) {
+        if (!size.width) return;
+
+        cancelAnimationFrame(pendingResize);
+
+        pendingResize = requestAnimationFrame(() => {
+            if (!chart.canvas) return;
+
+            const nextCompact = frame.clientWidth < 620;
+
+            if (nextCompact === compact) return;
+
+            compact = nextCompact;
+
+            frame.classList.toggle(
+                "itg-chart-compact",
+                compact
+            );
+
+            chart.options = getOptions(compact);
+            chart.update("none");
+        });
+    }
+
+    function drawCompactLabels(chart) {
+        const ctx = chart.ctx;
+        const meta = chart.getDatasetMeta(0);
+        const data = chart.data.datasets[0].data;
+
+        ctx.save();
+
+        /* DOUBLE-DOUBLE NUMBERS */
+
+        if (id === "itg-chart-kat-double-doubles") {
+            const numberColors = [
+                "#FFFFFF",
+                "#002D62",
+                "#FF6378",
+                "#FFFFFF",
+                "#FDB927",
+                "#D6D6D8",
+                "#FF6378",
+                "#F9A01B",
+                "#FEC524",
+                "#C4CED4",
+                "#17365E"
+            ];
+
+            meta.data.forEach((bar, i) => {
+                ctx.font = "bold 13px Georgia";
+                ctx.fillStyle = numberColors[i];
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+
+                ctx.fillText(
+                    data[i],
+                    bar.x - 7,
+                    bar.y
+                );
+            });
+        }
+
+        /* CAREER BPM LABELS */
+
+        if (id === "itg-chart-kat-career-bpm") {
+            const highlighted = [2, 4, 6, 9, 11];
+
+            meta.data.forEach((point, i) => {
+                if (!highlighted.includes(i)) return;
+
+                ctx.font = "bold 11px Georgia";
+
+                ctx.fillStyle = i >= 9
+                    ? "#D96620"
+                    : "#17365E";
+
+                ctx.textAlign = "center";
+                ctx.textBaseline = "bottom";
+
+                ctx.fillText(
+                    data[i].toFixed(1),
+                    Math.max(
+                        14,
+                        Math.min(chart.width - 14, point.x)
+                    ),
+                    point.y - 12
+                );
+            });
+        }
+
+        /* SALARY VS. BPM LABELS */
+
+        if (id === "itg-chart-kat-salary-bpm") {
+            meta.data.forEach((point, i) => {
+                const p = data[i];
+
+                if (p.name === "Towns") {
+                    ctx.beginPath();
+                    ctx.arc(
+                        point.x,
+                        point.y,
+                        10,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    ctx.strokeStyle = "#F58426";
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    ctx.font = "bold 12px Georgia";
+                    ctx.fillStyle = "#B95312";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "bottom";
+
+                    ctx.fillText(
+                        "Towns · 6.8",
+                        point.x,
+                        point.y - 15
+                    );
+                }
+
+                if (p.name === "Curry") {
+                    ctx.font = "11px Georgia";
+                    ctx.fillStyle = "#17365E";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "bottom";
+
+                    ctx.fillText(
+                        "Curry",
+                        point.x,
+                        point.y - 10
+                    );
+                }
+            });
+        }
+
+        ctx.restore();
+    }
+
+    const labelPluginIds = [
+        "kat-double-double-labels",
+        "kat-bpm-labels",
+        "kat-salary-labels"
+    ];
+
+    const responsivePlugins = (config.plugins || []).map(plugin => {
+        if (!labelPluginIds.includes(plugin.id)) {
+            return plugin;
+        }
+
+        return {
+            ...plugin,
+
+            afterDatasetsDraw(chart, ...args) {
+                if (compact) {
+                    drawCompactLabels(chart);
+                } else {
+                    plugin.afterDatasetsDraw(chart, ...args);
+                }
+            }
+        };
+    });
+
+    return new window.Chart(target, {
+        ...config,
+        options: getOptions(compact),
+        plugins: responsivePlugins
+    });
+}
