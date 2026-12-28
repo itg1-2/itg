@@ -884,3 +884,25 @@ div:has(> canvas[id^="itg-chart-kat-"]) {
   .article-card { transition: none; }
   .article-card:hover { transform: none; }
 }
+
+/* RESPONSIVE CATEGORY NAVIGATION */
+
+@media (max-width: 760px) {
+    nav {
+        padding: 0 10px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .nav-links {
+        gap: clamp(7px, 1.8vw, 14px);
+    }
+
+    .nav-links a {
+        font-size: clamp(11px, 3.6vw, 14px);
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+}
