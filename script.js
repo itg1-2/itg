@@ -2163,3 +2163,94 @@ function createITGResponsiveChart(target, config) {
         plugins: responsivePlugins
     });
 }
+
+// CATEGORY NAVIGATION
+
+(function () {
+    const newsLink = document.getElementById("nav-news");
+    if (!newsLink) return;
+
+    const originalShowPage = showPage;
+    const heading = document.querySelector("#page-news .page-hero h1");
+    const originalHeading = heading?.textContent || "All Articles";
+
+    const categories = {
+        "news": "News",
+        "analysis": "Analysis",
+        "deep-dive": "Deep Dive"
+    };
+
+    function openCategory(category) {
+        originalShowPage("news");
+
+        renderArticles(
+            articles.filter(a => categoryKey(a.tag) === category),
+            "news-articles"
+        );
+
+        if (heading) heading.textContent = categories[category];
+
+        document.querySelectorAll(".nav-links a").forEach(a => {
+            a.classList.remove("active");
+        });
+
+        document.getElementById("nav-" + category)?.classList.add("active");
+    }
+
+    showPage = function (name) {
+        originalShowPage(name);
+
+        if (name === "news") {
+            renderArticles(articles, "news-articles");
+            if (heading) heading.textContent = originalHeading;
+            newsLink.classList.remove("active");
+        }
+
+        if (window.location.hash.startsWith("#category/")) {
+            history.replaceState(null, "", location.pathname + location.search);
+        }
+    };
+
+    function configureLink(link, category) {
+        link.id = "nav-" + category;
+        link.textContent = categories[category];
+        link.href = "#category/" + category;
+        link.removeAttribute("onclick");
+
+        link.onclick = function (event) {
+            event.preventDefault();
+            window.location.hash = "category/" + category;
+            openCategory(category);
+        };
+    }
+
+    configureLink(newsLink, "news");
+
+    let previous = newsLink.closest("li") || newsLink;
+
+    ["analysis", "deep-dive"].forEach(category => {
+        const link = document.createElement("a");
+        configureLink(link, category);
+
+        let item = link;
+
+        if (previous.tagName === "LI") {
+            item = document.createElement("li");
+            item.appendChild(link);
+        }
+
+        previous.after(item);
+        previous = item;
+    });
+
+    function handleCategoryHash() {
+        const category = window.location.hash.replace("#category/", "");
+
+        if (categories[category]) {
+            openCategory(category);
+        }
+    }
+
+    window.addEventListener("hashchange", handleCategoryHash);
+    handleCategoryHash();
+})();
