@@ -731,3 +731,31 @@ footer {
     padding: 20px 24px;
     border-radius: 10px;
 }
+
+/* Responsive KAT data graphics */
+
+div:has(> canvas[id^="itg-chart-kat-"]) {
+    position: relative;
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.itg-chart-compact:has(> #itg-chart-kat-double-doubles) {
+    height: 500px !important;
+}
+
+.itg-chart-compact:has(> #itg-chart-kat-career-bpm) {
+    height: 320px !important;
+}
+
+.itg-chart-compact:has(> #itg-chart-kat-salary-bpm) {
+    height: 380px !important;
+}
+
+@media (max-width: 700px) {
+    div:has(> div > div > canvas[id^="itg-chart-kat-"]) {
+        padding: 12px !important;
+    }
+}
