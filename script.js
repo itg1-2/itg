@@ -1508,7 +1508,7 @@ async function renderArticleCharts(version) {
       if (!canvas) return;
 
     
-  const chart = new Chart(canvas, {
+  const chart = createITGResponsiveChart(canvas, {
   type: config.type || "bar",
   data: config.data,
   plugins: config.plugins || [],
