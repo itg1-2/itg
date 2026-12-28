@@ -759,3 +759,128 @@ div:has(> canvas[id^="itg-chart-kat-"]) {
         padding: 12px !important;
     }
 }
+
+/* ── EDITORIAL UPDATES ──
+   The existing fonts, colors, background and article text are retained. */
+
+/* A more compact home banner, without changing its typography. */
+#page-home .hero { min-height: 340px; }
+#page-home .hero-content { padding-top: 2rem; padding-bottom: 2rem; }
+
+/* The latest story leads the home grid, not the all-articles grid. */
+.article-card {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.article-card:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+#home-articles .itg-featured-story .article-img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 340px;
+}
+#home-articles .itg-featured-story h3 { font-size: 30px; }
+#home-articles .itg-featured-story .article-body { padding: 1.25rem 1.5rem 1.5rem; }
+
+@media (min-width: 700px) {
+  #home-articles .itg-featured-story { grid-column: span 2; }
+}
+@media (max-width: 699px) {
+  #home-articles .articles-grid { grid-template-columns: 1fr; }
+  #home-articles .itg-featured-story h3 { font-size: 26px; }
+  #home-articles .itg-featured-story .article-body { padding: 1rem 1.25rem 1.25rem; }
+}
+
+/* Use the publication's own palette, keeping the original label typeface. */
+.article-tag[data-category="news"],
+.article-page-tag[data-category="news"] {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+.article-page-tag[data-category="news"] { border-color: #91acd2; }
+.article-tag[data-category="analysis"],
+.article-page-tag[data-category="analysis"] {
+  background: #b83e16;
+  color: var(--white);
+  border-color: #b83e16;
+}
+.article-tag[data-category="deep-dive"],
+.article-page-tag[data-category="deep-dive"] {
+  background: #F0C38E;
+  color: var(--navy-dark);
+  border-color: #c09058;
+}
+
+/* Reading time sits naturally next to the original date and byline. */
+.article-meta { column-gap: 7px; row-gap: 3px; }
+.itg-meta-part::before {
+  content: "·";
+  margin-right: 7px;
+}
+
+/* A restrained progress indicator, directly below the existing nav. */
+.itg-reading-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 3px;
+  pointer-events: none;
+  background: rgba(15, 35, 71, 0.16);
+}
+.itg-reading-progress[hidden] { display: none; }
+.itg-reading-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transform-origin: left center;
+  transform: scaleX(var(--reading-progress, 0));
+}
+
+/* End-of-story recommendations stay in the same editorial design. */
+.itg-related-stories {
+  margin-top: 3.25rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--navy);
+}
+.itg-related-stories[hidden] { display: none; }
+.itg-related-stories h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--navy-dark);
+  margin: 0 0 1rem;
+}
+.itg-related-stories .articles-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.itg-related-stories .article-img { height: auto; aspect-ratio: 16 / 9; }
+.itg-related-stories .article-body { padding: 0.85rem; }
+.itg-related-stories .article-card h3 { font-size: 19px; }
+.itg-related-stories .article-meta { margin-top: 10px; }
+@media (max-width: 620px) {
+  .itg-related-stories .articles-grid { grid-template-columns: 1fr; }
+  .itg-related-stories .article-card {
+    display: grid;
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  }
+  .itg-related-stories .article-img {
+    height: 100%;
+    min-height: 118px;
+    aspect-ratio: auto;
+  }
+  .itg-related-stories .article-card h3 { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-card { transition: none; }
+  .article-card:hover { transform: none; }
+}
