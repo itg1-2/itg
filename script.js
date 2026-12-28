@@ -19,7 +19,7 @@
 //
 //    {
 //      title: "Your Headline Goes Here",
-//      tag: "news",
+//      tag: "News", // News, Analysis, or Deep Dive
 //      excerpt: "Short 1-2 sentence preview shown on the card.",
 //      date: "May 9, 2026",
 //      author: "Andrew Vincenti",
@@ -53,7 +53,7 @@ const articles = [
 
 {
     title: "A Christmas Miracle: The Karl-Anthony Towns Contract Is A Much-Needed Win For The Knicks",
-    tag: "News",
+    tag: "Deep Dive",
     excerpt: "The star center inked a $220 million deal over the next four years, a $56 million discount from the max contract he was eligible for.",
     date: "December 26, 2026",
     author: "Andrew J. Vincenti",
@@ -836,7 +836,7 @@ const articles = [
        {
 
       title: "Captain Clutch has gone missing as Knicks’ rollercoaster season is back on the downhill",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "New York’s latest loss to the worst team in the conference extends its losing streak to four, as star guard Jalen Brunson has struggled in crunch time.",
       date: "December 3, 2026",
       author: "Andrew J. Vincenti",
@@ -979,7 +979,7 @@ const articles = [
      {
 
       title: "The Knicks Look Far From Championship Form to Start the Season. But Why?",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "Coming off a dominant championship, the Knicks have opened the season 2-4.",
       date: "November 1, 2026",
       image: "images/Championship_Form.png",
@@ -1013,7 +1013,7 @@ const articles = [
    {
 
       title: "6 Storylines to Watch for the Knicks 2026-27 Season",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "From an upcoming title defense to filling a front court void, the Knicks are entering the season with plenty to prove.",
       date: "October 18, 2026",
       image: "images/6_storylines.png",
@@ -1046,7 +1046,7 @@ const articles = [
    {
 
       title: "“It don’t look good”:  Karl-Anthony Towns and the Knicks are $76 million apart in contract negotiations",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "In the Knicks’ 2026 championship run, Towns proved he was worth more than the box score. James Dolan, desperate to avoid the second apron, won’t pay him like it.",
       date: "October 12, 2026",
      image: "images/KAT_Contract.jpg",
@@ -1069,7 +1069,7 @@ const articles = [
   {
 
       title: "A Double Standard Dilemma: The Kawhi Leonard Scandal shows the NBA has a Superstar Problem",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "While the Clippers faced suspensions and lost draft picks, the player in the middle of it all got away with a slap on the wrist.",
       date: "September 18, 2026",
       image: "images/1_kawhi_leonard_2019_(cropped).jpg",
@@ -1095,7 +1095,7 @@ const articles = [
   {
 
       title: "The Parity Paradox: Is too much Parity Killing the NBA?",
-      tag: "news",
+      tag: "Deep Dive",
       excerpt: "With eight new teams hoisting the Larry O’Brien in the past eight seasons, the NBA is turning its back on what made it successful in the first place.",
       date: "August 29, 2026",
       image: "images/Bird_Magic 16-9.png",
@@ -1130,7 +1130,7 @@ const articles = [
 {
 
       title: "What We Can Learn From The Knicks’ 2026 Championship Run?",
-      tag: "news",
+      tag: "Deep Dive",
       excerpt: "With the league in an arms race for the 2027 title, looking back at last season’s champions may be the blueprint for hoisting the next Larry O’Brien.",
       date: "August 8, 2026",
       image: "images/What_Learn.png",
@@ -1162,7 +1162,7 @@ const articles = [
 {
 
       title: "Eastern Conference Preview: A Way-Too-Early Playoff Picture",
-      tag: "news",
+      tag: "Deep Dive",
       excerpt: "Where do the defending champions rank amongst a deep Eastern Conference?",
       date: "August 5, 2026",
       author: "Andrew J. Vincenti",
@@ -1210,7 +1210,7 @@ const articles = [
 {
 
       title: "Not So Superteam - Is the Philadelphia 76ers powerhouse bound to fail?",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "The Knicks just proved how far roster construction and chemistry can take a team, but can the Sixers' uber-talented squad buck the trend?",
       date: "July 29, 2026",
       author: "Andrew J. Vincenti",
@@ -1242,7 +1242,7 @@ const articles = [
 {
 
       title: "The Brunson Dilemma: Where does the NBA’s Finals MVP rank amongst NBA stars?",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "Brunson just ended the Knicks half-century-long Championship drought, but has never made an All-NBA first team. Where does the champion truly rank?",
       date: "July 22, 2026",
       author: "Andrew J. Vincenti",
@@ -1270,7 +1270,7 @@ const articles = [
 {
 
       title: "Have the Philadelphia 76ers Overtaken the Knicks as The King of the East?",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "With the acquisition of Jaylen Brown, the Sixers may have the most talent on paper. But is it enough to beat the Orange and Blue?",
       date: "July 10, 2026",
       author: "Andrew J. Vincenti",
@@ -1299,7 +1299,7 @@ const articles = [
   {
 
       title: "James Dolan kicks off the Knicks 2026 offseason with a masterclass in modern sports greed",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "The Knicks 2026 Draft wasn’t just a disaster - it was the pinnacle of greed and mismanagement.",
       date: "June 27, 2026",
       author: "Andrew J. Vincenti",
@@ -1325,7 +1325,7 @@ const articles = [
 {
 
       title: "Start Spreading the News: The New York Knicks Shatter Half-Century Long Championship Drought",
-      tag: "news",
+      tag: "News",
       excerpt: "Jalen Brunson clinched the Knicks’ first Larry O’Brien since 1973 with a historic 45 points to close out the series.",
       date: "June 17, 2026",
       author: "Andrew J. Vincenti",
@@ -1350,7 +1350,7 @@ const articles = [
   {
 
       title: "Miracle at MSG: OG’s Tip-in seals 29-point Comeback as the Knicks are One Win Away from NBA Immortality",
-      tag: "news",
+      tag: "News",
       excerpt: "Brunson’s 36 and OG’s 33 points helped the Knicks overcome a dismal first half to secure the 107-106 to go up 3-1.",
       date: "June 11, 2026",
       author: "Andrew J. Vincenti",
@@ -1374,7 +1374,7 @@ const articles = [
 {
 
       title: "Flipping the Script: Brunson Comes Alive in the Clutch as Knicks’ Closing 11-0 Run Steals Game 1",
-      tag: "news",
+      tag: "News",
       excerpt: "Down 14 in San Antonio, Brunson shrugged off injuries to take over late in the fourth to stun the Spurs.",
       date: "June 5, 2026",
       author: "Andrew J. Vincenti",
@@ -1394,7 +1394,7 @@ const articles = [
 
  {  
       title: "Captain Clutch vs. The Alien: Does the Knicks Dominant Run End Here?",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "In a rematch of the 1999 NBA Finals, the cruising Knicks face their toughest challenge yet.",
       date: "June 3, 2026",
       author: "Andrew J. Vincenti",
@@ -1416,7 +1416,7 @@ const articles = [
 
 {
       title: "Welcome to New York: Knicks sweep the Cavaliers to clinch their first NBA Finals berth since 1999",
-      tag: "news",
+      tag: "News",
       excerpt: "After a historic collapse in game 1, the Cavs ultimately couldn’t survive the concrete jungle.",
       date: "May 28, 2026",
       author: "Andrew J. Vincenti",
@@ -1439,7 +1439,7 @@ const articles = [
   
   {
       title: "Eastern Conference Finals Preview: Are the Knicks destined for the NBA Finals?",
-      tag: "news",
+      tag: "Analysis",
       excerpt: "Can the red-hot Knicks avenge the disappointment of last season?",
       date: "May 18, 2026",
       author: "Andrew J. Vincenti",
@@ -1540,11 +1540,141 @@ async function renderArticleCharts(version) {
   }
 }
 
+// Keep the editorial categories and reading-time treatment consistent.
+function categoryName(tag) {
+  const key = String(tag || '').trim().toLowerCase();
+  return key === 'deep dive' ? 'Deep Dive' : key === 'analysis' ? 'Analysis' : 'News';
+}
+
+function categoryKey(tag) {
+  return categoryName(tag).toLowerCase().replace(/ /g, '-');
+}
+
+const readingTimeCache = new WeakMap();
+
+function readingTime(article) {
+  if (readingTimeCache.has(article)) return readingTimeCache.get(article);
+  const template = document.createElement('template');
+  template.innerHTML = article.content || article.excerpt || '';
+  // Count the written story, not the labels and numbers in its data graphics.
+  template.content.querySelectorAll('script, style, canvas').forEach(node => {
+    if (node.tagName === 'CANVAS') {
+      const graphic = node.closest('[data-chart]') || node.parentElement?.parentElement?.parentElement;
+      (graphic || node).remove();
+    } else {
+      node.remove();
+    }
+  });
+  const plainText = template.content.textContent || '';
+  const words = plainText.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || [];
+  const label = Math.max(1, Math.ceil(words.length / 220)) + ' min read';
+  readingTimeCache.set(article, label);
+  return label;
+}
+
+function escapeCardText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+
+// A thin line tucked under the navigation, visible only while reading.
+function updateReadingProgress() {
+  const track = document.getElementById('itg-reading-progress');
+  if (!track) return;
+
+  const articlePage = document.getElementById('page-article');
+  const body = document.getElementById('article-body');
+  const active = !!(body && articlePage?.classList.contains('active'));
+  track.hidden = !active;
+  if (!active) {
+    track.style.setProperty('--reading-progress', '0');
+    return;
+  }
+
+  const rect = body.getBoundingClientRect();
+  const navBottom = document.querySelector('nav')?.getBoundingClientRect().bottom || 64;
+  const distance = rect.height - (window.innerHeight - navBottom);
+  const progress = distance > 0
+    ? Math.max(0, Math.min(1, (navBottom - rect.top) / distance))
+    : (rect.bottom <= window.innerHeight ? 1 : 0);
+  track.style.setProperty('--reading-progress', String(progress));
+}
+
+let readingProgressFrame = 0;
+function scheduleReadingProgress() {
+  if (readingProgressFrame) return;
+  readingProgressFrame = requestAnimationFrame(() => {
+    readingProgressFrame = 0;
+    updateReadingProgress();
+  });
+}
+
+function setupReadingProgress() {
+  const nav = document.querySelector('nav');
+  if (!nav) return;
+  const track = document.createElement('div');
+  track.id = 'itg-reading-progress';
+  track.className = 'itg-reading-progress';
+  track.hidden = true;
+  track.setAttribute('aria-hidden', 'true');
+  nav.appendChild(track);
+  window.addEventListener('scroll', scheduleReadingProgress, { passive: true });
+  window.addEventListener('resize', scheduleReadingProgress);
+  const body = document.getElementById('article-body');
+  if (body && typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(scheduleReadingProgress);
+    observer.observe(body);
+  }
+}
+
+// Read next: favor stories about the same subjects, then the same category,
+// with the newest stories first when two have an equal relevance score.
+function relatedArticles(article) {
+  const common = new Set([
+    'the', 'and', 'for', 'with', 'from', 'that', 'this', 'have', 'has', 'are',
+    'was', 'were', 'their', 'they', 'knicks', 'new', 'york', 'nba', 'season',
+    'team', 'teams', 'league', 'game', 'games', 'what', 'where', 'which',
+    'how', 'why', 'who', 'will', 'can', 'could', 'would', 'into', 'more',
+    'than', 'your', 'most', 'just', 'back', 'win', 'wins', 'over', 'out',
+    '2026', '2027'
+  ]);
+  function terms(story) {
+    return new Set((story.title + ' ' + story.excerpt).toLowerCase()
+      .match(/[\p{L}\p{N}]+/gu)?.filter(word => word.length > 2 && !common.has(word)) || []);
+  }
+  const own = terms(article);
+  return articles.filter(other => other !== article).map(other => {
+    const shared = [...terms(other)].filter(word => own.has(word)).length;
+    const score = shared * 3 + (categoryName(other.tag) === categoryName(article.tag) ? 2 : 0);
+    return { article: other, score };
+  }).sort((a, b) => b.score - a.score || new Date(b.article.date) - new Date(a.article.date))
+    .slice(0, 3).map(item => item.article);
+}
+
+function renderRelatedArticles(article) {
+  const body = document.getElementById('article-body');
+  if (!body) return;
+  let section = document.getElementById('itg-related-stories');
+  if (!section) {
+    section = document.createElement('section');
+    section.id = 'itg-related-stories';
+    section.className = 'itg-related-stories';
+    section.setAttribute('aria-labelledby', 'itg-related-heading');
+    section.innerHTML = '<h2 id="itg-related-heading">Keep Reading</h2><div id="itg-related-articles"></div>';
+    body.insertAdjacentElement('afterend', section);
+  }
+  const related = relatedArticles(article);
+  section.hidden = !related.length;
+  if (related.length) renderArticles(related, 'itg-related-articles');
+}
+
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
   document.getElementById('nav-' + name).classList.add('active');
+  updateReadingProgress();
   window.scrollTo(0, 0);
 }
 
@@ -1562,12 +1692,13 @@ function openArticle(index, updateUrl = true) {
 
   const page = document.getElementById("page-article");
 
-  document.getElementById("article-tag").textContent =
-    currentArticle.tag;
+  const articleTag = document.getElementById("article-tag");
+  articleTag.textContent = categoryName(currentArticle.tag);
+  articleTag.dataset.category = categoryKey(currentArticle.tag);
   document.getElementById("article-title").textContent =
     currentArticle.title;
   document.getElementById("article-meta").textContent =
-    currentArticle.date + " · " + currentArticle.author;
+    currentArticle.date + " · " + currentArticle.author + " · " + readingTime(currentArticle);
 // Clean up charts from the previously opened article.
 articleChartInstances.forEach(chart => chart.destroy());
 articleChartInstances = [];
@@ -1594,8 +1725,11 @@ renderArticleCharts(renderVersion);
     a.classList.remove("active")
   );
 
+  renderRelatedArticles(currentArticle);
   page.classList.add("active");
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  updateReadingProgress();
+  scheduleReadingProgress();
 
   if (updateUrl) {
     window.location.hash = "article/" + articleSlug(currentArticle);
@@ -1605,38 +1739,48 @@ renderArticleCharts(renderVersion);
 
 function renderArticles(list, containerId) {
   const el = document.getElementById(containerId);
+  if (!el) return;
 
   if (!list.length) {
     el.innerHTML = '<div class="empty-state">No stories yet. Check back soon.</div>';
     return;
   }
 
-  el.innerHTML = '<div class="articles-grid">' + list.map((a, i) => `
-    <div class="article-card" onclick="openArticle(${articles.indexOf(a)})">
+  const isHome = containerId === 'home-articles';
+  const isRelated = containerId === 'itg-related-articles';
+  const ordered = isHome
+    ? [...list].sort((a, b) => new Date(b.date) - new Date(a.date))
+    : list;
+
+  el.innerHTML = '<div class="articles-grid">' + ordered.map((a, i) => {
+    const featured = isHome && i === 0;
+    return `
+    <a class="article-card${featured ? ' itg-featured-story' : ''}" href="#article/${articleSlug(a)}"
+       onclick="if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); openArticle(${articles.indexOf(a)}); }">
 
       <div class="article-img">
-        ${
-          a.image
-            ? `<img src="${a.image}" alt="${a.title}" loading="lazy">`
-            : 'Inside the Garden'
-        }
+        ${a.image
+          ? `<img src="${escapeCardText(a.image)}" alt="${escapeCardText(a.title)}" loading="${featured ? 'eager' : 'lazy'}">`
+          : 'Inside the Garden'}
       </div>
 
       <div class="article-body">
-        <span class="article-tag">${a.tag}</span>
-        <h3>${a.title}</h3>
-        <p>${a.excerpt}</p>
+        <span class="article-tag" data-category="${categoryKey(a.tag)}">${categoryName(a.tag)}</span>
+        <h3>${escapeCardText(a.title)}</h3>
+        ${isRelated ? '' : `<p>${escapeCardText(a.excerpt)}</p>`}
         <div class="article-meta">
-          <span>${a.date}</span>
-          <span>·</span>
-          <span>${a.author}</span>
+          <span>${escapeCardText(a.date)}</span>
+          ${isRelated ? '' : `<span class="itg-meta-part">${escapeCardText(a.author)}</span>`}
+          <span class="itg-meta-part itg-read-time">${readingTime(a)}</span>
         </div>
       </div>
 
-    </div>`).join('') + '</div>';
+    </a>`;
+  }).join('') + '</div>';
 }
 
 // Initial render
+setupReadingProgress();
 renderArticles(articles, 'home-articles');
 renderArticles(articles, 'news-articles');
 
@@ -1649,7 +1793,8 @@ function handleArticleHash() {
     article => articleSlug(article) === match[1]
   );
 
-  if (index !== -1) {
+  if (index !== -1 &&
+      !(currentArticle === articles[index] && document.getElementById('page-article')?.classList.contains('active'))) {
     openArticle(index, false);
   }
 }
